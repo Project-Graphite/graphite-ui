@@ -1,21 +1,43 @@
+![The Graphite UI colour tokens and buttons in the component preview](.images/preview-palette.png)
+
 # graphite-ui
 
-`@project-graphite/ui` holds the Project Graphite design tokens, dark theme and React components,
-so every Graphite web app shares one look and one set of building blocks.
+`@project-graphite/ui` holds the Project Graphite design tokens, dark theme and React components, so every Graphite web app shares one look and one set of building blocks. It is for the Graphite apps themselves, such as the console and Graphite Tracker.
 
-It has no runtime dependencies. React 19 is a peer dependency, and the package never imports a
-router: apps pass their own link component in through `UiProvider`.
+## What it does
 
-## Use it in an app
+- Colour, font, radius, shadow and motion tokens in one `theme.css`, usable as Tailwind classes such as `bg-surface`, `text-muted` and `border-line`.
+- Around 50 React components built on Material UI: layout (`AppShell`, `PageHeader`, `Tabs`), dialogs and menus, form fields, chips, banners and skeletons.
+- Touch-friendly sizing through the `--touch` variable, plus a `Sheet` panel component.
+- Router-agnostic: the package never imports a router. The app passes its own link component to `UiProvider`.
 
-Install a release by URL. No registry account or token is needed:
+## How it fits together
 
-```sh
-npm install --save-exact https://github.com/project-graphite/graphite-ui/releases/download/v0.4.3/project-graphite-ui-0.4.3.tgz
+```mermaid
+flowchart LR
+  tokens["theme.css (tokens)"] --> components["React components"]
+  mui["Material UI theme"] --> components
+  components --> app["Graphite app"]
+  link["App's link component"] -->|UiProvider| components
 ```
 
-Load the theme after Tailwind. `@source` lets Tailwind see the classes the components use, and its
-path is relative to the CSS file:
+## Preview
+
+`npm run preview:dev` shows every component in every state. This is the form section:
+
+![Form fields in the component preview](.images/preview-fields.png)
+
+## Install
+
+Releases are attached to GitHub releases, and the repository is public, so no token is needed. Install a release by URL:
+
+```sh
+npm install --save-exact https://github.com/project-graphite/graphite-ui/releases/download/v1.3.4/project-graphite-ui-1.3.4.tgz
+```
+
+The app also needs the peer dependencies: `react`, `react-dom`, `@mui/material`, `@emotion/react`, `@emotion/styled` and `@emotion/cache`.
+
+Load the theme after Tailwind. `@source` lets Tailwind see the classes the components use, and its path is relative to the CSS file:
 
 ```css
 @import 'tailwindcss';
@@ -23,81 +45,48 @@ path is relative to the CSS file:
 @source '../node_modules/@project-graphite/ui/dist';
 ```
 
-Give the package the app's router link once:
+Wrap the app in `UiProvider` and pass it a link component:
 
 ```tsx
-import { Link } from 'react-router';
 import { UiProvider, type UiLinkProps } from '@project-graphite/ui';
 
-const RouterLink = ({ href, ...props }: UiLinkProps) => <Link to={href} {...props} />;
+const Link = ({ href, ...props }: UiLinkProps) => <a href={href} {...props} />;
 
-<UiProvider link={RouterLink}>
+<UiProvider link={Link}>
   <App />
 </UiProvider>;
 ```
 
-Then import components and use the colour tokens as Tailwind classes, such as `bg-surface`,
-`text-muted` and `border-line`:
+With a router, render its link instead, for example `<RouterLink to={href} {...props} />`. Then import components from the package root:
 
 ```tsx
-import { AppShell, Dialog, TextField, Toggle } from '@project-graphite/ui';
+import { AppShell, Button, Dialog, TextField } from '@project-graphite/ui';
 ```
-
-## What is in it
-
-- **`theme.css`**:
-  - colour, font, radius, shadow and easing tokens;
-  - a type scale (`text-display`, `text-title`, `text-h2`, `text-h3`, `text-body`, `text-small`,
-    `text-micro`), page widths (`max-w-narrow`, `max-w-default`, `max-w-wide`), the `raised`,
-    `overlay` and `highlight` colours and `rounded-mark`;
-  - spacing, control, row-height, duration and z-index variables (`--space-*`, `--control-*`,
-    `--touch`, `--row-height`, `--duration-*`, `--z-*`);
-  - base form styles, the focus ring and scrollbars;
-  - motion that only runs when reduced motion isn't requested;
-  - the `shell`, `page-title`, `page-heading` and `mono-sm` utilities;
-  - component classes such as `panel-rows`, `panel-row`, `form-panel`, `chip-row`, `tab-bar` and
-    `skeleton`.
-- **Components**:
-  - layout: `AppShell` (with an optional `Sidebar` and `useShell`), `PageHeader`,
-    `PageActionsRow`, `SectionHeading`, `Tabs`, `Card`, `ListRow`;
-  - dialogs and popups: `Dialog`, `Sheet`, `ConfirmDialog`, `CommandPalette`, `Popover`, `Menu`,
-    `FloatingToolbar` (with `ToolbarButton` and `ToolbarSeparator`);
-  - forms: `TextField`, `TextAreaField`, `SuggestField`, `Select`, `DatePicker`, `TimePicker`,
-    `CodeInput`, `Toggle`, `ColorSwatches`, `GridListbox`, `Fieldset`, `SegmentedControl`;
-  - display: `TagChip` (with `tagColors`), `FilterChip`, `Badge`, `Kbd`, `Stat` (in a
-    `StatGrid`), `Avatar`, `Meter`, `EmptyState` (`page`, `section`, `filtered` and `widget`
-    variants), `ErrorState`, `Pagination`, `SmoothImage`, the skeletons and `Placeholder`, `Icon`,
-    `TextLink`;
-  - feedback: `Banner`, `SnackbarProvider` (with `useSnackbar`), `OutageGate`.
-- **Helpers**: `errorMessage`, `isAbortError`, `timeAgo`, `formatDay`, `useDismiss`, `useDelayed`,
-  `useSettled` (with `placeholderDelayMs` and `placeholderMinimumMs`), `useLink`, and
-  `useCommandShortcut` (opens the command palette on Ctrl+K or Cmd+K).
-
-The phone layouts are built in. Dialogs become bottom sheets, and the tab bar and popovers account
-for the header and the safe area.
 
 ## Develop
 
 ```sh
 npm ci
-npm run lint && npm test && npm run build
+npm run lint
+npm run build
 npm run preview:dev
 ```
 
-`preview:dev` serves a local page showing every component in every state. It isn't published.
+`build` type-checks, compiles `dist/` and builds the preview. The preview is not published.
 
-To try a change in an app before releasing it, run `npm run build && npm pack`. Then install the
-tarball in the app with `npm install --no-save <path to the .tgz>`.
+To try a change in an app before releasing it, run `npm run build && npm pack`, then `npm install --no-save <path to the .tgz>` in the app.
 
 ## Release
 
-1. Merge a PR that bumps `version` in `package.json` and `package-lock.json`, titled
-   `chore(release): <version>`.
-2. Tag the merge commit and push the tag, for example `git tag v0.2.0 && git push origin v0.2.0`.
+Pushing a tag such as `v1.3.5` runs the `Release` workflow, which builds the package and publishes the tarball as a GitHub release. Merging to `main` only runs checks. The tag must match `version` in `package.json`.
 
-The `Release` workflow checks that the tag matches the version, runs lint, tests and build, attests
-the tarball's provenance and publishes the GitHub release. Anyone can verify a downloaded tarball
-with `gh attestation verify <file> --repo project-graphite/graphite-ui`.
+## Project layout
 
-Versions follow semver. While the package is at 0.x, a minor version may break things, and its
-release notes say so.
+| Folder | What is in it |
+| --- | --- |
+| `src/components` | The React components |
+| `src/theme.css`, `src/theme.ts` | The tokens and the Material UI theme |
+| `src/lib` | Small helpers such as `timeAgo` and `useDismiss` |
+| `preview` | The component preview app |
+
+Part of [Project Graphite](https://project-graphite.com).
