@@ -8,7 +8,7 @@
 
 - Colour, font, radius, shadow and motion tokens in one `theme.css`, usable as Tailwind classes such as `bg-surface`, `text-muted` and `border-line`.
 - Around 50 React components built on Material UI: layout (`AppShell`, `PageHeader`, `Tabs`), dialogs and menus, form fields, chips, banners and skeletons.
-- Phone layouts built in: dialogs become bottom sheets.
+- Touch-friendly sizing through the `--touch` variable, plus a `Sheet` panel component.
 - Router-agnostic: the package never imports a router. The app passes its own link component to `UiProvider`.
 
 ## How it fits together
