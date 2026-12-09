@@ -7,8 +7,8 @@
 ## What it does
 
 - Colour, font, radius, shadow and motion tokens in one `theme.css`, usable as Tailwind classes such as `bg-surface`, `text-muted` and `border-line`.
-- Around 50 React components built on Material UI: layout (`AppShell`, `PageHeader`, `Tabs`), dialogs and menus, form fields, chips, banners and skeletons.
-- Touch-friendly sizing through the `--touch` variable, plus a `Sheet` panel component.
+- Around 30 React components built on Material UI: layout (`AppShell`, `PageHeader`, `Tabs`), dialogs and menus, form fields, chips, snackbars and skeletons.
+- Touch-friendly sizing through the `--touch` variable.
 - Router-agnostic: the package never imports a router. The app passes its own link component to `UiProvider`.
 
 ## How it fits together
@@ -86,7 +86,7 @@ Pushing a tag such as `v1.3.5` runs the `Release` workflow, which builds the pac
 | --- | --- |
 | `src/components` | The React components |
 | `src/theme.css`, `src/theme.ts` | The tokens and the Material UI theme |
-| `src/lib` | Small helpers such as `timeAgo` and `useDismiss` |
+| `src/lib` | Small helpers such as `timeAgo` and `errorMessage` |
 | `preview` | The component preview app |
 
 Part of [Project Graphite](https://project-graphite.com).
