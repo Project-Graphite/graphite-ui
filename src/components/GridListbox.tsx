@@ -82,8 +82,6 @@ export function GridListbox({
     <>
       <PickerField
         fieldRef={field}
-        haspopup="listbox"
-        icon="chevron-down"
         label={label}
         onOpen={() => setOpen(true)}
         open={open}

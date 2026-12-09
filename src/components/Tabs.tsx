@@ -2,7 +2,7 @@ import Tab from '@mui/material/Tab';
 import MuiTabs from '@mui/material/Tabs';
 import { useLink } from '../UiProvider.js';
 
-export interface TabItem {
+interface TabItem {
   active: boolean;
   href: string;
   label: string;

@@ -46,7 +46,7 @@ export function ConfirmDialog({
     <Dialog eyebrow={eyebrow} onClose={onClose} title={title}>
       <div className="mt-5 grid gap-3 text-sm text-muted">{children}</div>
       {error && (
-        <Banner className="mt-5" tone="danger">
+        <Banner className="mt-5">
           {error}
         </Banner>
       )}

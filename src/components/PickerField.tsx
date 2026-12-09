@@ -1,60 +1,34 @@
 import InputAdornment from '@mui/material/InputAdornment';
 import MuiTextField from '@mui/material/TextField';
-import type { KeyboardEvent, ReactNode, Ref } from 'react';
-import type { TriggerLook } from './Field.js';
-import { Icon, type IconName } from './Icon.js';
+import type { KeyboardEvent, Ref } from 'react';
+import { Icon } from './Icon.js';
 
 export function PickerField({
-  'aria-label': ariaLabel,
-  className,
-  disabled,
-  error,
   fieldRef,
-  haspopup,
-  hint,
-  icon,
   label,
   onOpen,
   open,
-  placeholder,
-  quiet,
   rootRef,
-  size,
   value,
-}: TriggerLook & {
-  'aria-label'?: string;
-  className?: string;
-  disabled?: boolean;
-  error?: string;
-  fieldRef?: Ref<HTMLInputElement>;
-  haspopup: 'dialog' | 'listbox';
-  hint?: ReactNode;
-  icon: IconName;
-  label?: ReactNode;
+}: {
+  fieldRef: Ref<HTMLInputElement>;
+  label: string;
   onOpen: () => void;
   open: boolean;
-  placeholder?: string;
-  rootRef?: Ref<HTMLDivElement>;
+  rootRef: Ref<HTMLDivElement>;
   value: string;
 }) {
   return (
     <MuiTextField
-      className={className}
-      disabled={disabled}
-      error={Boolean(error)}
-      fullWidth={Boolean(label)}
-      helperText={error ?? hint}
+      fullWidth
       inputRef={fieldRef}
       label={label}
       onClick={onOpen}
-      placeholder={placeholder}
       ref={rootRef}
-      size={size === 'small' ? 'small' : 'medium'}
       slotProps={{
         htmlInput: {
           'aria-expanded': open,
-          'aria-haspopup': haspopup,
-          'aria-label': ariaLabel,
+          'aria-haspopup': 'listbox',
           className: 'cursor-pointer',
           onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => {
             if (['ArrowDown', 'Enter', ' '].includes(event.key)) {
@@ -67,13 +41,12 @@ export function PickerField({
         input: {
           endAdornment: (
             <InputAdornment position="end">
-              <Icon name={icon} size={18} />
+              <Icon name="chevron-down" size={18} />
             </InputAdornment>
           ),
         },
       }}
       value={value}
-      variant={quiet ? 'standard' : 'outlined'}
     />
   );
 }
