@@ -32,7 +32,7 @@ flowchart LR
 Releases are attached to GitHub releases, and the repository is public, so no token is needed. Install a release by URL:
 
 ```sh
-npm install --save-exact https://github.com/project-graphite/graphite-ui/releases/download/v1.3.4/project-graphite-ui-1.3.4.tgz
+npm install --save-exact https://github.com/project-graphite/graphite-ui/releases/download/v2.0.0/project-graphite-ui-2.0.0.tgz
 ```
 
 The app also needs the peer dependencies: `react`, `react-dom`, `@mui/material`, `@emotion/react`, `@emotion/styled` and `@emotion/cache`.
