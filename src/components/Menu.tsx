@@ -5,7 +5,7 @@ import { useState, type ReactNode } from 'react';
 import { useLink } from '../UiProvider.js';
 import { Trigger, type TriggerVariant } from './Trigger.js';
 
-export type MenuItem = { label: string; separated?: boolean } & (
+type MenuItem = { label: string; separated?: boolean } & (
   | { href: string }
   | { onSelect: () => void }
 );

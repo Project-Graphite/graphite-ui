@@ -2,68 +2,41 @@ import MuiBadge from '@mui/material/Badge';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemButton from '@mui/material/ListItemButton';
-import { StrictMode, useCallback, useState, type ReactNode } from 'react';
+import { StrictMode, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { tagColors } from '../src/components/TagChip.tsx';
 import {
   AppShell,
-  Avatar,
-  Badge,
-  Banner,
   Button,
-  Card,
   Checkbox,
-  CodeInput,
-  ColorSwatches,
-  CommandPalette,
   ConfirmDialog,
-  DatePicker,
   Dialog,
   EmptyState,
   ErrorState,
-  Fieldset,
-  FilterChip,
-  FloatingToolbar,
   FormPanelSkeleton,
   GridListbox,
   Icon,
   IconButton,
-  Kbd,
   LinesSkeleton,
-  ListRow,
   ListSkeleton,
   Menu,
   Meter,
   OutageGate,
-  PageActionsRow,
   PageHeader,
   Pagination,
   Popover,
   Radio,
-  SectionHeading,
-  SegmentedControl,
-  Sidebar,
   Select,
-  Sheet,
-  Stat,
-  StatGrid,
-  SuggestField,
   SmoothImage,
   SnackbarProvider,
   Tabs,
   TagChip,
-  tagColors,
   TextAreaField,
   TextField,
-  TextLink,
   Toggle,
-  ToolbarButton,
-  ToolbarSeparator,
   timeAgo,
   UiProvider,
-  useCommandShortcut,
   useSnackbar,
-  type CommandItem,
-  type IconName,
   type UiLinkProps,
 } from '../src/index.ts';
 import './styles.css';
@@ -81,13 +54,7 @@ const colors = [
   ['wip', 'bg-wip'],
   ['dormant', 'bg-dormant'],
 ];
-const icons: IconName[] = ['bell', 'compass', 'filter', 'gamepad', 'home', 'library', 'search', 'user'];
-const commands: CommandItem[] = [
-  { group: 'Go to', href: '#workspace', id: 'notes', label: 'Notes', hint: 'g n' },
-  { group: 'Go to', href: '#workspace', id: 'agenda', label: 'Agenda', hint: 'g a' },
-  { group: 'Actions', id: 'task', label: 'New task', onSelect: () => {} },
-  { group: 'Actions', id: 'note', label: 'New note', onSelect: () => {} },
-];
+const icons = ['bell', 'compass', 'filter', 'gamepad', 'home', 'library', 'search', 'user'] as const;
 const outageListeners = new Set<() => void>();
 
 function Section({ children, title }: { children: ReactNode; title: string }) {
@@ -115,17 +82,8 @@ function SnackbarDemo() {
 
 function Preview() {
   const [dialog, setDialog] = useState<'plain' | 'confirm' | null>(null);
-  const [palette, setPalette] = useState(false);
-  const [query, setQuery] = useState('');
-  const openPalette = useCallback(() => setPalette(true), []);
-  useCommandShortcut(openPalette);
   const [checked, setChecked] = useState(true);
   const [page, setPage] = useState(3);
-  const [sheet, setSheet] = useState(false);
-  const [view, setView] = useState<'list' | 'board' | 'calendar'>('list');
-  const [filter, setFilter] = useState('all');
-  const [marks, setMarks] = useState<string[]>(['bold']);
-  const toggleMark = (mark: string) => setMarks((current) => (current.includes(mark) ? current.filter((item) => item !== mark) : [...current, mark]));
 
   return (
     <AppShell
@@ -222,7 +180,6 @@ function Preview() {
           <Button icon="trash" variant="danger">
             Delete
           </Button>
-          <TextLink href="#buttons">text link</TextLink>
 
           <IconButton icon="filter" label="Filter" />
           <IconButton badge={3} icon="filter" label="Filter, 3 active" />
@@ -261,18 +218,14 @@ function Preview() {
             placeholder="Choose a time zone"
             searchable
           />
-          <SuggestField hint="Try “ne”." label="Service" suggestions={['Netflix', 'Nebula', 'Spotify', 'YouTube Premium']} />
-          <DatePicker defaultValue="2026-10-14" label="Due date" />
           <div className="flex flex-wrap items-center gap-2">
             <Select aria-label="Group by" defaultValue="status" options={[{ value: 'status', label: 'Status' }, { value: 'owner', label: 'Owner' }]} size="small" />
-            <DatePicker aria-label="Due" quiet size="small" />
           </div>
           <div className="flex flex-wrap gap-4">
             <Checkbox defaultChecked label="Remember this choice" name="remember" />
             <Radio defaultChecked label="Bookmark" name="saveAs" value="bookmark" />
             <Radio label="Task" name="saveAs" value="task" />
           </div>
-          <ColorSwatches defaultValue="teal" label="Colour" name="color" />
           <GridListbox
             defaultValue=""
             emptyLabel="Any year"
@@ -300,16 +253,6 @@ function Preview() {
             <Meter label="Half way" value={0.5} />
             <Meter label="Over budget" value={1.2} />
           </div>
-          <Banner>A notice explains something calmly.</Banner>
-          <Banner title="Saved" tone="success">Your changes are live.</Banner>
-          <Banner action={<Button size="small">Reconnect</Button>} tone="warning">
-            Your phone stopped sending messages.
-          </Banner>
-          <Banner tone="danger">Something went wrong. Try again.</Banner>
-          <Fieldset hint="Pick as many as apply." legend="Follow these habits">
-            <Checkbox defaultChecked label="Read" name="habit" value="read" />
-            <Checkbox label="Walk" name="habit" value="walk" />
-          </Fieldset>
         </div>
       </Section>
 
@@ -353,42 +296,6 @@ function Preview() {
           <TagChip color="blue" href="#workspace" label="linked" />
           <TagChip color="green" label="removable" onRemove={() => {}} />
         </div>
-        <div className="flex items-center gap-3">
-          <Avatar name="Amr" present />
-          <Avatar name="Sam" />
-          <Avatar name="Lee" present size="sm" />
-        </div>
-        <div className="max-w-xs">
-          <CodeInput hint="From your authenticator app." label="Six-digit code" name="code" />
-        </div>
-        <div className="h-72 max-w-60 overflow-hidden rounded-xl border border-line">
-          <Sidebar
-            label="Areas"
-            sections={[
-              {
-                items: [
-                  { active: true, href: '#workspace', icon: 'home', label: 'Home' },
-                  { active: false, badge: 4, href: '#workspace', icon: 'bell', label: 'Inbox' },
-                ],
-              },
-              { label: 'Spaces', items: [{ active: false, href: '#workspace', label: 'Friends trip' }] },
-            ]}
-          />
-        </div>
-        <Button className="w-fit" onClick={openPalette}>
-          Open command palette (Ctrl+K)
-        </Button>
-        {palette && (
-          <CommandPalette
-            items={commands.filter((command) => command.label.toLowerCase().includes(query.toLowerCase()))}
-            onClose={() => {
-              setPalette(false);
-              setQuery('');
-            }}
-            onQueryChange={setQuery}
-            query={query}
-          />
-        )}
       </Section>
 
       <Section title="Type scale">
@@ -401,122 +308,15 @@ function Preview() {
         <p className="m-0 font-mono text-micro text-faint">Micro 0.75rem for keys and codes</p>
       </Section>
 
-      <Section title="Page frame">
-        <div className="grid gap-8 rounded-card border border-dashed border-line p-4">
-          <PageActionsRow
-            actions={
-              <>
-                <IconButton icon="more" label="More actions" />
-                <Button icon="plus" size="small" variant="primary">
-                  New task
-                </Button>
-              </>
-            }
-            tabs={[
-              { active: true, href: '#page-frame', label: 'Open' },
-              { active: false, href: '#page-frame-done', label: 'Done' },
-            ]}
-            title="Tasks"
-            toolbar={
-              <>
-                {['all', 'today', 'work'].map((name, index) => (
-                  <FilterChip active={filter === name} count={[12, 3, 5][index]} key={name} label={name} onClick={() => setFilter(name)} />
-                ))}
-                <FilterChip active={false} color="teal" label="home" onClick={() => {}} />
-              </>
-            }
-            toolbarEnd={
-              <SegmentedControl
-                label="View"
-                onChange={setView}
-                options={[
-                  { icon: 'list', label: 'List', value: 'list' },
-                  { icon: 'board', label: 'Board', value: 'board' },
-                  { hideLabel: true, icon: 'calendar', label: 'Calendar', value: 'calendar' },
-                ]}
-                value={view}
-              />
-            }
-          />
-          <SectionHeading action={<Button size="small">Show all</Button>} description="Due in the next seven days." title="This week" />
-          <ul className="panel-rows">
-            <ListRow lead={<input aria-label="Done" type="checkbox" />} meta="Today · Work" title="Send the invoice" trail={<Badge tone="danger">Overdue</Badge>} />
-            <ListRow href="#page-frame" lead={<Icon name="file" size={18} />} meta="Edited 2 hours ago" title="A linked row opens a page" trail={<Kbd>⏎</Kbd>} />
-            <ListRow lead={<Icon name="wallet" size={18} />} meta="CIB · ••4512" onClick={() => setSheet(true)} selected title="A button row opens a sheet" trail={<span className="tabular-nums text-ink">EGP 1,250.00</span>} />
-            <ListRow dense meta="Dense rows are 40 px" title="A dense row" />
-          </ul>
-          <SectionHeading level={3} title="Level three heading" />
-          <StatGrid>
-            <Stat label="Spent this month" value="EGP 12,480" />
-            <Stat delta="−8%" deltaTone="good" detail="Budget EGP 20,000" label="Left" meter={<Meter label="Budget used" value={0.62} />} value="EGP 7,520" />
-            <Stat delta="+3 today" label="To review" value="5" />
-          </StatGrid>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <Card>A card with medium padding.</Card>
-            <Card padding="sm">A small card.</Card>
-            <Card href="#page-frame">An interactive card link.</Card>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge>muted</Badge>
-            <Badge tone="ink">ink</Badge>
-            <Badge icon="alert" tone="danger">
-              Overdue
-            </Badge>
-            <Badge tone="live">live</Badge>
-            <Badge tone="wip">in progress</Badge>
-            <Badge tone="highlight">highlight</Badge>
-            <span className="text-small text-muted">
-              Press <Kbd>Ctrl</Kbd> <Kbd>K</Kbd> to search
-            </span>
-          </div>
-          <FloatingToolbar label="Format text">
-            <ToolbarButton active={marks.includes('bold')} icon="bold" label="Bold" onClick={() => toggleMark('bold')} />
-            <ToolbarButton active={marks.includes('italic')} icon="italic" label="Italic" onClick={() => toggleMark('italic')} />
-            <ToolbarButton icon="code" label="Code" onClick={() => toggleMark('code')} />
-            <ToolbarSeparator />
-            <ToolbarButton icon="link" label="Link" onClick={() => {}} />
-            <ToolbarButton label="Turn into" onClick={() => {}}>
-              Text
-              <Icon name="chevron-down" size={16} />
-            </ToolbarButton>
-            <ToolbarButton disabled icon="highlight" label="Highlight" onClick={() => {}} />
-          </FloatingToolbar>
-          <Button className="w-fit" onClick={() => setSheet(true)}>
-            Open a sheet
-          </Button>
-          {sheet && (
-            <Sheet
-              eyebrow="Task"
-              footer={
-                <>
-                  <Button onClick={() => setSheet(false)}>Cancel</Button>
-                  <Button onClick={() => setSheet(false)} variant="primary">
-                    Save
-                  </Button>
-                </>
-              }
-              onClose={() => setSheet(false)}
-              title="Send the invoice"
-            >
-              <div className="grid gap-5">
-                <TextField defaultValue="Send the invoice" label="Title" />
-                <TextAreaField label="Description" rows={4} />
-                <p className="m-0 text-small text-muted">On a phone this opens from the bottom; on a desktop it slides in from the right.</p>
-              </div>
-            </Sheet>
-          )}
-        </div>
-      </Section>
-
       <Section title="Empty states">
         <EmptyState action={<Button icon="plus" variant="primary">New page</Button>} icon="file" title="No pages yet" variant="page">
           Pages hold notes, plans and meeting minutes.
         </EmptyState>
         <EmptyState title="Nothing due this week">Tasks with a due date show up here.</EmptyState>
         <EmptyState action={<Button size="small" variant="text">Clear filters</Button>} title="No tasks match these filters" variant="filtered" />
-        <Card>
+        <div className="rounded-panel border border-line bg-surface p-4">
           <EmptyState action={<Button size="small" variant="text">Add</Button>} icon="target" title="No goals yet" variant="widget" />
-        </Card>
+        </div>
       </Section>
 
       <Section title="Snackbar">

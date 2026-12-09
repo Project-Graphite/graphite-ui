@@ -1,7 +1,6 @@
 import MuiSkeleton from '@mui/material/Skeleton';
 import type { ReactNode } from 'react';
 import { useDelayed } from '../lib/useDelayed.js';
-import { placeholderDelayMs } from '../lib/useSettled.js';
 
 export function Skeleton({ className = '' }: { className?: string }) {
   return <MuiSkeleton animation="wave" aria-hidden="true" className={`motion-reduce:after:hidden ${className}`} variant="rounded" />;
@@ -16,7 +15,7 @@ export function Placeholder({
   className?: string;
   label: string;
 }) {
-  const shown = useDelayed(placeholderDelayMs);
+  const shown = useDelayed(200);
   return (
     <div aria-busy="true" aria-label={label} className={`${className} ${shown ? 'placeholder-in' : 'invisible'}`} role="status">
       {children}
