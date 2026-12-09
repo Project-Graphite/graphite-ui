@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
 export const placeholderDelayMs = 200;
-export const placeholderMinimumMs = 450;
 
-export function useSettled<T>(value: T | undefined, delay = placeholderDelayMs, minimum = placeholderMinimumMs) {
+export function useSettled<T>(value: T | undefined, delay = placeholderDelayMs, minimum = 450) {
   const waitingSince = useRef<number | null>(value === undefined ? Date.now() : null);
   const [, release] = useState(0);
   if (value === undefined && waitingSince.current === null) waitingSince.current = Date.now();

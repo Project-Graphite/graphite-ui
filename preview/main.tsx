@@ -55,7 +55,6 @@ import {
   TextAreaField,
   TextField,
   TextLink,
-  TimePicker,
   Toggle,
   ToolbarButton,
   ToolbarSeparator,
@@ -263,14 +262,10 @@ function Preview() {
             searchable
           />
           <SuggestField hint="Try “ne”." label="Service" suggestions={['Netflix', 'Nebula', 'Spotify', 'YouTube Premium']} />
-          <div className="grid gap-4 sm:grid-cols-2">
-            <DatePicker defaultValue="2026-10-14" label="Due date" />
-            <TimePicker defaultValue="09:00" label="Time" />
-          </div>
+          <DatePicker defaultValue="2026-10-14" label="Due date" />
           <div className="flex flex-wrap items-center gap-2">
             <Select aria-label="Group by" defaultValue="status" options={[{ value: 'status', label: 'Status' }, { value: 'owner', label: 'Owner' }]} size="small" />
             <DatePicker aria-label="Due" quiet size="small" />
-            <TimePicker aria-label="At" quiet size="small" />
           </div>
           <div className="flex flex-wrap gap-4">
             <Checkbox defaultChecked label="Remember this choice" name="remember" />
