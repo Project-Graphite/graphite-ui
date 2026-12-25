@@ -1,8 +1,18 @@
-![The Graphite UI colour tokens and buttons in the component preview](.images/preview-palette.png)
+<p align="center"><img src=".images/icon.png" width="96" alt="graphite-ui"></p>
 
-# graphite-ui
+<h1 align="center">graphite-ui</h1>
 
-`@project-graphite/ui` holds the Project Graphite design tokens, dark theme and React components, so every Graphite web app shares one look and one set of building blocks. It is for the Graphite apps themselves, such as the console and Graphite Tracker.
+<p align="center">The colours, type and React components behind Graphite Console and Graphite Tracker.</p>
+
+<p align="center">
+  <img src=".images/preview-palette.png" width="900" alt="The colour tokens and buttons in the component preview">
+</p>
+
+Two web apps, and every button, dialog and shade of grey was a chance for them to drift apart. Here each of those is
+made once. An app installs `@project-graphite/ui`, loads one stylesheet and gets the same controls as the other.
+
+It's made for our own apps: dark, quiet, and with buttons big enough for a finger. If that suits yours too, take it.
+Every component and token is in [the docs](docs/README.md).
 
 ## What it does
 
@@ -78,7 +88,7 @@ To try a change in an app before releasing it, run `npm run build && npm pack`, 
 
 ## Release
 
-Pushing a tag such as `v1.3.5` runs the `Release` workflow, which builds the package and publishes the tarball as a GitHub release. Merging to `main` only runs checks. The tag must match `version` in `package.json`.
+Pushing a tag such as `v2.0.1` runs the `Release` workflow, which builds the package and publishes the tarball as a GitHub release. Merging to `main` only runs checks. The tag must match `version` in `package.json`.
 
 ## Project layout
 
