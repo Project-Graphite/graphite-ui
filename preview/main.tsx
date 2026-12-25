@@ -1,21 +1,15 @@
-import Alert from '@mui/material/Alert';
-import Badge from '@mui/material/Badge';
-import MuiLink from '@mui/material/Link';
+import MuiBadge from '@mui/material/Badge';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemButton from '@mui/material/ListItemButton';
-import { StrictMode, useCallback, useState, type ReactNode } from 'react';
+import { StrictMode, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { tagColors } from '../src/components/TagChip.tsx';
 import {
   AppShell,
-  Avatar,
   Button,
   Checkbox,
-  CodeInput,
-  ColorSwatches,
-  CommandPalette,
   ConfirmDialog,
-  DatePicker,
   Dialog,
   EmptyState,
   ErrorState,
@@ -32,24 +26,17 @@ import {
   Pagination,
   Popover,
   Radio,
-  Sidebar,
   Select,
-  SuggestField,
   SmoothImage,
   SnackbarProvider,
   Tabs,
   TagChip,
-  tagColors,
   TextAreaField,
   TextField,
-  TimePicker,
   Toggle,
   timeAgo,
   UiProvider,
-  useCommandShortcut,
   useSnackbar,
-  type CommandItem,
-  type IconName,
   type UiLinkProps,
 } from '../src/index.ts';
 import './styles.css';
@@ -67,13 +54,7 @@ const colors = [
   ['wip', 'bg-wip'],
   ['dormant', 'bg-dormant'],
 ];
-const icons: IconName[] = ['bell', 'compass', 'filter', 'gamepad', 'home', 'library', 'search', 'user'];
-const commands: CommandItem[] = [
-  { group: 'Go to', href: '#workspace', id: 'notes', label: 'Notes', hint: 'g n' },
-  { group: 'Go to', href: '#workspace', id: 'agenda', label: 'Agenda', hint: 'g a' },
-  { group: 'Actions', id: 'task', label: 'New task', onSelect: () => {} },
-  { group: 'Actions', id: 'note', label: 'New note', onSelect: () => {} },
-];
+const icons = ['bell', 'compass', 'filter', 'gamepad', 'home', 'library', 'search', 'user'] as const;
 const outageListeners = new Set<() => void>();
 
 function Section({ children, title }: { children: ReactNode; title: string }) {
@@ -101,10 +82,6 @@ function SnackbarDemo() {
 
 function Preview() {
   const [dialog, setDialog] = useState<'plain' | 'confirm' | null>(null);
-  const [palette, setPalette] = useState(false);
-  const [query, setQuery] = useState('');
-  const openPalette = useCallback(() => setPalette(true), []);
-  useCommandShortcut(openPalette);
   const [checked, setChecked] = useState(true);
   const [page, setPage] = useState(3);
 
@@ -115,9 +92,9 @@ function Preview() {
           <Popover
             label="Notifications"
             trigger={
-              <Badge badgeContent={2} color="primary">
+              <MuiBadge badgeContent={2} color="primary">
                 <Icon name="bell" />
-              </Badge>
+              </MuiBadge>
             }
             triggerLabel="Notifications, 2 unread"
           >
@@ -203,13 +180,10 @@ function Preview() {
           <Button icon="trash" variant="danger">
             Delete
           </Button>
-          <MuiLink href="#buttons" underline="always">
-            rule link
-          </MuiLink>
+
           <IconButton icon="filter" label="Filter" />
-          <Badge badgeContent={3} color="primary">
-            <IconButton icon="filter" label="Filter, 3 active" />
-          </Badge>
+          <IconButton badge={3} icon="filter" label="Filter, 3 active" />
+
         </div>
         <div className="flex gap-4">
           {icons.map((name) => (
@@ -244,22 +218,14 @@ function Preview() {
             placeholder="Choose a time zone"
             searchable
           />
-          <SuggestField hint="Try “ne”." label="Service" suggestions={['Netflix', 'Nebula', 'Spotify', 'YouTube Premium']} />
-          <div className="grid gap-4 sm:grid-cols-2">
-            <DatePicker defaultValue="2026-10-14" label="Due date" />
-            <TimePicker defaultValue="09:00" label="Time" />
-          </div>
           <div className="flex flex-wrap items-center gap-2">
             <Select aria-label="Group by" defaultValue="status" options={[{ value: 'status', label: 'Status' }, { value: 'owner', label: 'Owner' }]} size="small" />
-            <DatePicker aria-label="Due" quiet size="small" />
-            <TimePicker aria-label="At" quiet size="small" />
           </div>
           <div className="flex flex-wrap gap-4">
             <Checkbox defaultChecked label="Remember this choice" name="remember" />
             <Radio defaultChecked label="Bookmark" name="saveAs" value="bookmark" />
             <Radio label="Task" name="saveAs" value="task" />
           </div>
-          <ColorSwatches defaultValue="teal" label="Colour" name="color" />
           <GridListbox
             defaultValue=""
             emptyLabel="Any year"
@@ -287,8 +253,6 @@ function Preview() {
             <Meter label="Half way" value={0.5} />
             <Meter label="Over budget" value={1.2} />
           </div>
-          <Alert severity="info">A notice explains something calmly.</Alert>
-          <Alert severity="error">Something went wrong. Try again.</Alert>
         </div>
       </Section>
 
@@ -300,6 +264,7 @@ function Preview() {
         {dialog === 'plain' && (
           <Dialog onClose={() => setDialog(null)} title="A plain dialog">
             <p className="mt-4 text-muted">On a phone this opens as a bottom sheet.</p>
+            <TextField autoFocus label="Title" />
           </Dialog>
         )}
         {dialog === 'confirm' && (
@@ -331,42 +296,27 @@ function Preview() {
           <TagChip color="blue" href="#workspace" label="linked" />
           <TagChip color="green" label="removable" onRemove={() => {}} />
         </div>
-        <div className="flex items-center gap-3">
-          <Avatar name="Amr" present />
-          <Avatar name="Sam" />
-          <Avatar name="Lee" present size="sm" />
+      </Section>
+
+      <Section title="Type scale">
+        <p className="m-0 text-display">Display 2.25rem</p>
+        <p className="m-0 text-title">Title 1.5rem</p>
+        <p className="m-0 text-h2">Heading 2 1.125rem</p>
+        <p className="m-0 text-h3">Heading 3 0.9375rem</p>
+        <p className="m-0 text-body">Body 0.9375rem for running text and list titles.</p>
+        <p className="m-0 text-small text-muted">Small 0.8125rem for metadata lines.</p>
+        <p className="m-0 font-mono text-micro text-faint">Micro 0.75rem for keys and codes</p>
+      </Section>
+
+      <Section title="Empty states">
+        <EmptyState action={<Button icon="plus" variant="primary">New page</Button>} icon="file" title="No pages yet" variant="page">
+          Pages hold notes, plans and meeting minutes.
+        </EmptyState>
+        <EmptyState title="Nothing due this week">Tasks with a due date show up here.</EmptyState>
+        <EmptyState action={<Button size="small" variant="text">Clear filters</Button>} title="No tasks match these filters" variant="filtered" />
+        <div className="rounded-panel border border-line bg-surface p-4">
+          <EmptyState action={<Button size="small" variant="text">Add</Button>} icon="target" title="No goals yet" variant="widget" />
         </div>
-        <div className="max-w-xs">
-          <CodeInput hint="From your authenticator app." label="Six-digit code" name="code" />
-        </div>
-        <div className="h-72 max-w-60 overflow-hidden rounded-xl border border-line">
-          <Sidebar
-            label="Areas"
-            sections={[
-              {
-                items: [
-                  { active: true, href: '#workspace', icon: 'home', label: 'Home' },
-                  { active: false, badge: 4, href: '#workspace', icon: 'bell', label: 'Inbox' },
-                ],
-              },
-              { label: 'Spaces', items: [{ active: false, href: '#workspace', label: 'Friends trip' }] },
-            ]}
-          />
-        </div>
-        <Button className="w-fit" onClick={openPalette}>
-          Open command palette (Ctrl+K)
-        </Button>
-        {palette && (
-          <CommandPalette
-            items={commands.filter((command) => command.label.toLowerCase().includes(query.toLowerCase()))}
-            onClose={() => {
-              setPalette(false);
-              setQuery('');
-            }}
-            onQueryChange={setQuery}
-            query={query}
-          />
-        )}
       </Section>
 
       <Section title="Snackbar">

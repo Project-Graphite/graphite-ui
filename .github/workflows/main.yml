@@ -13,7 +13,7 @@ jobs:
     name: Package
     permissions:
       contents: read
-    uses: project-graphite/actions/.github/workflows/reusable-package-release.yml@main
+    uses: project-graphite/actions/.github/workflows/reusable-package-checks.yml@main
 
   secrets:
     name: Secrets
