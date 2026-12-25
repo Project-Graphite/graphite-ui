@@ -1,6 +1,6 @@
 # Graphite UI
 
-`@project-graphite/ui` is the shared design layer of Project Graphite: a set of design tokens, a dark Material UI theme and React components used by the Graphite web apps.
+`@project-graphite/ui` is the shared design layer of Project Graphite: a set of design tokens, a dark Material UI theme and React components used by Graphite Console and Graphite Tracker.
 
 ![The Graphite UI colour tokens and buttons in the component preview](images/preview-palette.png)
 
