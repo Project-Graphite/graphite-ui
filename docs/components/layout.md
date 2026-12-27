@@ -43,7 +43,7 @@ Behaviour:
 
 ## PageHeader
 
-A page heading with an optional eyebrow, description and actions. Renders an `<h1>`.
+An `<h1>` with optional text above it, a description and actions.
 
 | Prop | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

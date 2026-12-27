@@ -1,6 +1,6 @@
 # Theme
 
-The Graphite theme is a dark Material UI theme created by `createGraphiteTheme` in `src/theme.ts`, so that Material UI based components match the Tailwind surfaces built from the [tokens](tokens.md).
+`createGraphiteTheme` in `src/theme.ts` uses the same [tokens](tokens.md) as Tailwind to style Material UI components in dark mode.
 
 `createGraphiteTheme(link)` is not exported from the package root. `UiProvider` calls it and applies the result with Material UI's `ThemeProvider`.
 

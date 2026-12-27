@@ -8,7 +8,7 @@ This reference lists every component, hook and helper exported from the root of 
 
 - Everything is imported from the package root: `import { Button } from '@project-graphite/ui';`.
 - Components must render inside [`UiProvider`](../configuration.md#uiprovider). Components that navigate use its `link` component.
-- A prop without a default value in the tables is either required (the Required column says so) or has no default behaviour.
+- Check the Required column when a prop has no default value.
 - Components that accept Material UI props (`Button`, `IconButton`) pass them through to the Material UI component.
 - Class name strings mentioned in the tables are defined in [Tokens](../tokens.md).
 - The component preview (`npm run preview:dev`) renders each component in each state. See [Development](../development.md).

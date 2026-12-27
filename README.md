@@ -5,21 +5,19 @@
 <p align="center">The colours, type and React components behind Graphite Console and Graphite Tracker.</p>
 
 <p align="center">
-  <img src=".images/preview-palette.png" width="900" alt="The colour tokens and buttons in the component preview">
+  <img src=".images/tour.webp" width="900" alt="A tour of the component preview: colours, notifications, form fields, a dialog and a message with undo">
 </p>
 
-Two web apps, and every button, dialog and shade of grey was a chance for them to drift apart. Here each of those is
-made once. An app installs `@project-graphite/ui`, loads one stylesheet and gets the same controls as the other.
+Install `@project-graphite/ui` and load one stylesheet to use the same controls and colours in both apps.
 
-It's made for our own apps: dark, quiet, and with buttons big enough for a finger. If that suits yours too, take it.
-Every component and token is in [the docs](docs/README.md).
+The dark theme includes touch-friendly controls. See [the docs](docs/README.md) for components and tokens.
 
 ## What it does
 
 - Colour, font, radius, shadow and motion tokens in one `theme.css`, usable as Tailwind classes such as `bg-surface`, `text-muted` and `border-line`.
 - Around 30 React components built on Material UI: layout (`AppShell`, `PageHeader`, `Tabs`), dialogs and menus, form fields, chips, snackbars and skeletons.
 - Touch-friendly sizing through the `--touch` variable.
-- Router-agnostic: the package never imports a router. The app passes its own link component to `UiProvider`.
+- Pass your link component to `UiProvider` to use your own router.
 
 ## How it fits together
 
@@ -39,7 +37,7 @@ flowchart LR
 
 ## Install
 
-Releases are attached to GitHub releases, and the repository is public, so no token is needed. Install a release by URL:
+Install the package from a public GitHub release URL. No token is required.
 
 ```sh
 npm install --save-exact https://github.com/project-graphite/graphite-ui/releases/download/v2.0.0/project-graphite-ui-2.0.0.tgz

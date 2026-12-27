@@ -150,7 +150,7 @@ Defined in `@layer components`. The package components apply them; apps can use 
 | `avatar-button` | Round `2.25rem` button. The default trigger of `Menu`. |
 | `unread-dot` | `0.5rem` round marker in `ink`. |
 | `popover-list` | `23rem` wide popover panel. The default `panelClassName` of `Popover`. |
-| `snackbar-region` | Fixed region at the bottom right that holds snackbars. Above the tab bar below `48rem`. |
+| `snackbar-region` | Fixed region at the bottom right that holds snackbars. On screens narrower than `48rem`, it sits above the tab bar. |
 | `scroll-x` | Horizontal scroller without a scrollbar, with edge fades where supported. |
 | `chip-row` | Row of chips. Scrolls horizontally below `40rem` and wraps above. |
 | `skeleton` | Placeholder block. Shimmers unless the user prefers reduced motion. |

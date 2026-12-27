@@ -30,7 +30,6 @@ Run from the repository root.
 | `npm run build` | Type-checks (`tsc -p tsconfig.json`), emits `dist/` (`tsc -p tsconfig.build.json`) and builds the preview into `preview-dist` (`vite build`). |
 | `npm run preview:dev` | Starts the component preview with Vite. |
 
-The package defines no test script.
 
 ## Component preview
 

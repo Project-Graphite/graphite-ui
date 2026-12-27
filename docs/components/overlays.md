@@ -4,7 +4,7 @@ This page documents the overlay components: `Dialog`, `ConfirmDialog`, `Menu` an
 
 ## Dialog
 
-A modal dialog with a title and a close button. A mounted `Dialog` is open: render it conditionally to show and hide it.
+Render `Dialog` to open it and unmount it to close it. It includes a title and, by default, a close button.
 
 | Prop | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |
@@ -35,7 +35,7 @@ A `Dialog` with a cancel button and a confirm button that runs an asynchronous a
 | `tone` | `'danger'` | No | | Renders the confirm button with the `danger` variant. Without it the button is `primary`. |
 | `cancelLabel` | `string` | No | `'Cancel'` | Label of the cancel button. |
 | `busyLabel` | `string` | No | `'Working…'` | Label of the confirm button while `onConfirm` runs. |
-| `errorFallback` | `string` | No | `'Could not finish this'` | Message shown when `onConfirm` rejects with a value that is not an `Error`. |
+| `errorFallback` | `string` | No | `'Action failed. Try again.'` | Message shown when `onConfirm` rejects with a value that is not an `Error`. |
 
 Behaviour:
 

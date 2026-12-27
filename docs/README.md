@@ -1,6 +1,6 @@
 # Graphite UI
 
-`@project-graphite/ui` is the shared design layer of Project Graphite: a set of design tokens, a dark Material UI theme and React components used by Graphite Console and Graphite Tracker.
+Graphite Console and Graphite Tracker share the design tokens, dark Material UI theme and React components in `@project-graphite/ui`.
 
 ![The Graphite UI colour tokens and buttons in the component preview](images/preview-palette.png)
 
@@ -10,7 +10,7 @@
 - A dark Material UI theme built from the same colours, applied by `UiProvider`.
 - React components built on Material UI: layout (`AppShell`, `PageHeader`, `Tabs`, `Pagination`), overlays (`Dialog`, `ConfirmDialog`, `Menu`, `Popover`), form fields, status and feedback components, and skeleton placeholders.
 - Touch-friendly sizing through the `--touch` variable.
-- Router independence: the package never imports a router. The app passes its own link component to `UiProvider`.
+- Pass your link component to `UiProvider` to use your own router.
 
 ## At a glance
 
@@ -28,7 +28,7 @@
 ## Documentation
 
 - [Installation](installation.md): requirements, installing a release tarball and checking the install.
-- [Configuration](configuration.md): CSS loading, `UiProvider` props, the link component, peer dependencies and browser storage.
+- [Configuration](configuration.md) covers CSS, `UiProvider`, links, browser storage and network requests.
 - [Tokens](tokens.md): the colour, type, radius, sizing, motion and layering tokens, and the CSS classes in `theme.css`.
 - [Theme](theme.md): the Material UI theme and its palette mapping.
 - [Components](components/README.md): the component reference, by group.

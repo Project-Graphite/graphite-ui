@@ -24,13 +24,13 @@ const copy: Record<Exclude<Health, 'ok'>, { eyebrow: string; title: (product: st
   offline: { eyebrow: 'offline', title: () => 'You are offline' },
   updating: {
     eyebrow: 'temporarily unavailable',
-    title: (product) => `${product} is being updated`,
-    body: 'This usually takes under a minute, and the page reloads by itself once it is back.',
+    title: (product) => `${product} is unavailable`,
+    body: 'This page reloads automatically when the server responds successfully.',
   },
   failing: {
     eyebrow: 'server error',
-    title: (product) => `${product} is having trouble`,
-    body: 'The server is up but answering with errors. It has been noticed; the page reloads by itself once it recovers.',
+    title: (product) => `${product} returned an error`,
+    body: 'This page reloads automatically when the server recovers.',
   },
 };
 
