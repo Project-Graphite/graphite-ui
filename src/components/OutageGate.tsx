@@ -21,16 +21,16 @@ async function serverHealth(healthUrl: string): Promise<Health> {
 }
 
 const copy: Record<Exclude<Health, 'ok'>, { eyebrow: string; title: (product: string) => string; body?: string }> = {
-  offline: { eyebrow: 'offline', title: () => 'You are offline' },
+  offline: { eyebrow: 'offline', title: () => 'Offline' },
   updating: {
     eyebrow: 'temporarily unavailable',
     title: (product) => `${product} is unavailable`,
-    body: 'This page reloads automatically when the server responds successfully.',
+    body: 'Reloads automatically when the server responds successfully.',
   },
   failing: {
     eyebrow: 'server error',
     title: (product) => `${product} returned an error`,
-    body: 'This page reloads automatically when the server recovers.',
+    body: 'Reloads automatically when the server recovers.',
   },
 };
 
