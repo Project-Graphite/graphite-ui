@@ -21,7 +21,7 @@ The `icon` props of `Button`, `IconButton`, `EmptyState` and the `icon` field of
 
 ## Meter
 
-A thin determinate progress bar.
+A thin progress bar that shows how much is complete.
 
 | Prop | Type | Required | Default | Description |
 | :--- | :--- | :--- | :--- | :--- |

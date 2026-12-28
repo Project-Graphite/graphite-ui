@@ -30,7 +30,6 @@ Run from the repository root.
 | `npm run build` | Type-checks (`tsc -p tsconfig.json`), emits `dist/` (`tsc -p tsconfig.build.json`) and builds the preview into `preview-dist` (`vite build`). |
 | `npm run preview:dev` | Starts the component preview with Vite. |
 
-The package defines no test script.
 
 ## Component preview
 
@@ -63,7 +62,7 @@ The jobs are reusable workflows from the `project-graphite/actions` repository.
 ## Release
 
 1. Set `version` in `package.json` to the release version.
-2. Push a tag `v<version>`, for example `v2.0.0`. The tag must match `version`.
+2. Push a tag `v<version>`, for example `v2.1.0`. The tag must match `version`.
 3. The `Release` workflow builds the package and publishes the tarball as a GitHub release.
 
 Merging to `main` runs checks only and does not release.

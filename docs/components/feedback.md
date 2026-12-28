@@ -60,8 +60,8 @@ Outage page by cause:
 | Cause | Eyebrow | Title | Body |
 | :--- | :--- | :--- | :--- |
 | `offline` | `offline` | `You are offline` | `offlineHint` |
-| `updating` | `temporarily unavailable` | `<productName> is being updated` | `This usually takes under a minute, and the page reloads by itself once it is back.` |
-| `failing` | `server error` | `<productName> is having trouble` | `The server is up but answering with errors. It has been noticed; the page reloads by itself once it recovers.` |
+| `updating` | `temporarily unavailable` | `<productName> is unavailable` | `This page reloads automatically when the server responds successfully.` |
+| `failing` | `server error` | `<productName> returned an error` | `This page reloads automatically when the server recovers.` |
 
 Behaviour:
 
@@ -91,7 +91,7 @@ Argument of the returned function:
 Behaviour:
 
 - At most three snackbars are kept. A new one removes the oldest when three are already shown.
-- Non-error snackbars dismiss themselves after 6 seconds. The timer pauses on hover and focus.
+- Other snackbars close automatically after 6 seconds. Hovering over a snackbar or focusing it pauses the timer.
 - Error snackbars (`tone: 'error'`) have `role="alert"`, a danger accent and stay until dismissed.
 - Every snackbar has a `Dismiss` button.
 - Outside a `SnackbarProvider`, the function does nothing.

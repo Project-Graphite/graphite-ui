@@ -21,7 +21,7 @@ The first six are declared as `peerDependencies` of the package and must be inst
 1. Install the release tarball by URL. The repository is public, so no token is needed.
 
    ```bash
-   npm install --save-exact https://github.com/Project-Graphite/graphite-ui/releases/download/v2.0.0/project-graphite-ui-2.0.0.tgz
+   npm install --save-exact https://github.com/Project-Graphite/graphite-ui/releases/download/v2.1.0/project-graphite-ui-2.1.0.tgz
    ```
 
 2. Install the peer dependencies if the app does not have them.
