@@ -40,7 +40,7 @@ flowchart LR
 Install the package from a public GitHub release URL. No token is required.
 
 ```sh
-npm install --save-exact https://github.com/project-graphite/graphite-ui/releases/download/v2.0.0/project-graphite-ui-2.0.0.tgz
+npm install --save-exact https://github.com/project-graphite/graphite-ui/releases/download/v2.1.0/project-graphite-ui-2.1.0.tgz
 ```
 
 The app also needs the peer dependencies: `react`, `react-dom`, `@mui/material`, `@emotion/react`, `@emotion/styled` and `@emotion/cache`.

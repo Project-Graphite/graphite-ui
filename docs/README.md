@@ -17,7 +17,7 @@ Graphite Console and Graphite Tracker share the design tokens, dark Material UI 
 | Item | Value |
 | :--- | :--- |
 | Package | `@project-graphite/ui` |
-| Version | 2.0.0 |
+| Version | 2.1.0 |
 | Platform | Browser (React applications) |
 | Stack | React 19, Material UI 9, Emotion 11, Tailwind CSS 4, TypeScript |
 | Format | ES module, with type declarations |
